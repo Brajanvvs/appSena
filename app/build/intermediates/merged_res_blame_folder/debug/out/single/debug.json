@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "C:\\Users\\braja\\.gradle\\daemon\\8.5\\com.appsena.app-merged_res-21:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\braja\\.gradle\\daemon\\8.5\\com.appsena.app-main-23:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "com.appsena.app-merged_res-21:/layout_activity_main.xml.flat",
+        "source": "com.appsena.app-main-23:/layout/activity_main.xml"
+    }
+]
