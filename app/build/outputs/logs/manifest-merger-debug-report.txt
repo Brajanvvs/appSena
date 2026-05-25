@@ -68,12 +68,12 @@ MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\braja\.gradle\cach
 		ADDED from C:\Users\braja\Documents\Opencode\AppSena\app\src\main\AndroidManifest.xml:4:9-35
 	android:theme
 		ADDED from C:\Users\braja\Documents\Opencode\AppSena\app\src\main\AndroidManifest.xml:7:9-45
-activity#com.appsena.MainActivity
+activity#com.appsena.ui.MainActivity
 ADDED from C:\Users\braja\Documents\Opencode\AppSena\app\src\main\AndroidManifest.xml:8:9-15:20
 	android:exported
 		ADDED from C:\Users\braja\Documents\Opencode\AppSena\app\src\main\AndroidManifest.xml:10:13-36
 	android:name
-		ADDED from C:\Users\braja\Documents\Opencode\AppSena\app\src\main\AndroidManifest.xml:9:13-41
+		ADDED from C:\Users\braja\Documents\Opencode\AppSena\app\src\main\AndroidManifest.xml:9:13-44
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
 ADDED from C:\Users\braja\Documents\Opencode\AppSena\app\src\main\AndroidManifest.xml:11:13-14:29
 action#android.intent.action.MAIN

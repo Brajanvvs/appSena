@@ -1,10 +1,12 @@
-package com.appsena
+package com.appsena.ui
 
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import kotlin.random.Random
+import com.appsena.data.GameEngine
+import com.appsena.model.GameChoice
+import com.appsena.R
 
 class MainActivity : AppCompatActivity() {
 
@@ -19,19 +21,11 @@ class MainActivity : AppCompatActivity() {
         val tvResultado = findViewById<TextView>(R.id.tvResultado)
         val tvEleccion = findViewById<TextView>(R.id.tvEleccion)
 
-        val opciones = arrayOf("Piedra", "Papel", "Tijera")
-
-        fun jugar(eleccionJugador: String) {
-            val eleccionCPU = opciones[Random.nextInt(3)]
-            val resultado = when {
-                eleccionJugador == eleccionCPU -> "Empate!"
-                eleccionJugador == "Piedra" && eleccionCPU == "Tijera" -> "Ganaste!"
-                eleccionJugador == "Papel" && eleccionCPU == "Piedra" -> "Ganaste!"
-                eleccionJugador == "Tijera" && eleccionCPU == "Papel" -> "Ganaste!"
-                else -> "Perdiste!"
-            }
-            tvEleccion.text = "Tú: $eleccionJugador - CPU: $eleccionCPU"
-            tvResultado.text = resultado
+        fun jugar(eleccionJugador: GameChoice) {
+            val eleccionCPU = GameEngine.randomChoice()
+            val resultado = GameEngine.evaluate(eleccionJugador, eleccionCPU)
+            tvEleccion.text = "Tú: ${eleccionJugador.displayName} - CPU: ${eleccionCPU.displayName}"
+            tvResultado.text = GameEngine.resultMessage(resultado)
             btnReiniciar.visibility = Button.VISIBLE
         }
 
@@ -41,9 +35,9 @@ class MainActivity : AppCompatActivity() {
             btnReiniciar.visibility = Button.GONE
         }
 
-        btnPiedra.setOnClickListener { jugar("Piedra") }
-        btnPapel.setOnClickListener { jugar("Papel") }
-        btnTijera.setOnClickListener { jugar("Tijera") }
+        btnPiedra.setOnClickListener { jugar(GameChoice.PIEDRA) }
+        btnPapel.setOnClickListener { jugar(GameChoice.PAPEL) }
+        btnTijera.setOnClickListener { jugar(GameChoice.TIJERA) }
         btnReiniciar.setOnClickListener { reiniciar() }
     }
 }
